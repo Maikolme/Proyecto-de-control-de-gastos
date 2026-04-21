@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas Personales</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="login-container">
+        <div id="login-card">
+            <h2>Registro de Gasto</h2>
+            <input type="text" id="usuario" placeholder="Usuario">
+            <input type="password" id="clave" placeholder="Contraseña">
+            <div class="auth-buttons">
+                <button onclick="login()" class="btn-primary">Entrar</button>
+                <button onclick="registrar()" class="btn-secondary">Registrarse</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="app" style="display:none;">
+        <div style="text-align: right;">
+            <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
+        </div>
+
+        <h1 id="bienvenida">Panel de Control</h1>
+
+        <div class="panel">
+            <div class="card">
+                <small>Ingresos</small>
+                <p id="ingresos">$0</p>
+            </div>
+            <div class="card">
+                <small>Gastos</small>
+                <p id="gastos">$0</p>
+            </div>
+            <div class="card">
+                <small>Balance</small>
+                <p id="balance">$0</p>
+            </div>
+        </div>
+
+        <div class="stats-info">
+            <p id="porcentaje">0% del ingreso gastado</p>
+        </div>
+
+        <form id="formulario">
+            <div class="form-group">
+                <input type="number" id="monto" placeholder="Monto" required>
+                <input type="text" id="descripcion" placeholder="Descripción" required>
+            </div>
+
+            <div class="form-group">
+                <select id="tipo">
+                    <option value="gasto">Gasto</option>
+                    <option value="ingreso" selected>Ingreso</option>
+                </select>
+                <select id="categoria"></select>
+            </div>
+
+            <button type="submit" class="btn-add">Agregar Movimiento</button>
+        </form>
+
+        <div class="chart-container">
+            <canvas id="grafica"></canvas>
+        </div>
+
+        <ul id="historial"></ul>
+
+        <div id="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

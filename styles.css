@@ -1,0 +1,183 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a, #1a1100);
+    color: #ff9d00;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* LOGIN */
+#login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#login-card {
+    background: rgba(20, 20, 20, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    border: 1px solid #ff9d0044;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 0 20px rgba(255, 157, 0, 0.1);
+}
+
+#login-card input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #111;
+    color: #ff9d00;
+    box-sizing: border-box;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-primary { 
+    background: #ff9d00; 
+    color: #000; 
+    flex: 1; 
+    border: none; 
+    padding: 12px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #ffb74d;
+    box-shadow: 0 0 15px #ff9d00;
+}
+
+.btn-secondary { 
+    background: #333; 
+    color: #ff9d00; 
+    flex: 1; 
+    border: 1px solid #ff9d00; 
+    padding: 12px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+}
+
+/* APP */
+.container {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    flex: 1;
+    background: #111;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ff9d0022;
+    text-align: center;
+}
+
+.card p { font-size: 1.2rem; margin: 5px 0; font-weight: bold; color: #fff; }
+
+.stats-info {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #cca37a;
+}
+
+.form-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input, select {
+    background: #111;
+    color: #fff;
+    border: 1px solid #444;
+    padding: 10px;
+    border-radius: 8px;
+    flex: 1;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #ff9d00;
+}
+
+.btn-add {
+    width: 100%;
+    padding: 12px;
+    background: #ff9d00;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn-logout {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* LISTA */
+ul { list-style: none; padding: 0; margin-top: 20px; }
+li {
+    background: rgba(255, 157, 0, 0.05);
+    margin-bottom: 8px;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 3px solid #ff9d00;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ingreso { color: #22c55e; font-weight: bold; }
+.gasto { color: #f87171; font-weight: bold; }
+
+.eliminar {
+    background: none;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+#toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff9d00;
+    color: #000;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 1000;
+    box-shadow: 0 0 15px rgba(255, 157, 0, 0.5);
+}
+#toast.show { opacity: 1; }
