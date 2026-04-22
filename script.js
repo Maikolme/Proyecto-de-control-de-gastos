@@ -148,7 +148,7 @@ function actualizarInterfaz() {
     document.getElementById("ingresos").textContent = money(tIng);
     document.getElementById("gastos").textContent = money(tGas);
     document.getElementById("balance").textContent = money(tIng - tGas);
-    
+
     document.getElementById("ing-hoy").textContent = money(ingHoy);
     document.getElementById("gas-hoy").textContent = money(gasHoy);
     document.getElementById("ing-semana").textContent = money(ingSemana);
