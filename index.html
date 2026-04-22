@@ -1,103 +1,115 @@
 <<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanzas Personales - Control Total</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
+    <html lang="es">
 
-    <div id="login-container">
-        <div id="login-card">
-            <h2 id="auth-title">Entrar</h2>
-            <p class="concept-text" id="auth-desc">Gestiona tus ingresos y gastos de forma profesional y alcanza tus metas financieras.</p>
-            
-            <input type="text" id="usuario" placeholder="Usuario">
-            <input type="password" id="clave" placeholder="Contraseña">
-            <input type="password" id="clave-confirm" placeholder="Confirmar Contraseña" style="display:none;">
-            
-            <div class="auth-buttons" id="login-actions">
-                <button onclick="login()" class="btn-primary">Entrar</button>
-                <button onclick="mostrarRegistro()" class="btn-secondary">Registrarse</button>
-            </div>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Finanzas Personales - Control Total</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
 
-            <div class="auth-buttons" id="register-actions" style="display:none;">
-                <button onclick="registrar()" class="btn-primary">Crear Cuenta</button>
-                <button onclick="mostrarLogin()" class="btn-secondary">Volver</button>
-            </div>
-        </div>
-    </div>
+    <body>
 
-    <div class="container" id="app" style="display:none;">
-        <div class="app-header">
-            <div class="concept-badge">Gestión de Ingresos y Gastos</div>
-            <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
-        </div>
+        <div id="login-container">
+            <div id="login-card">
+                <h2 id="auth-title">Entrar</h2>
+                <p class="concept-text" id="auth-desc">Gestiona tus ingresos y gastos de forma profesional y alcanza tus
+                    metas financieras.</p>
 
-        <h1 id="bienvenida">Panel de Control</h1>
+                <input type="text" id="usuario" placeholder="Usuario">
+                <input type="password" id="clave" placeholder="Contraseña">
+                <input type="password" id="clave-confirm" placeholder="Confirmar Contraseña" style="display:none;">
 
-        <div class="panel">
-            <div class="card"><small>Ingresos Totales</small><p id="ingresos">$0</p></div>
-            <div class="card"><small>Gastos Totales</small><p id="gastos">$0</p></div>
-            <div class="card"><small>Balance Neto</small><p id="balance">$0</p></div>
-        </div>
+                <div class="auth-buttons" id="login-actions">
+                    <button onclick="login()" class="btn-primary">Entrar</button>
+                    <button onclick="mostrarRegistro()" class="btn-secondary">Registrarse</button>
+                </div>
 
-        <div class="temporal-stats">
-            <div class="mini-card">
-                <strong>DIARIO</strong>
-                <div class="ingreso-text">↑ <span id="ing-hoy">$0</span></div>
-                <div class="gasto-text">↓ <span id="gas-hoy">$0</span></div>
-            </div>
-            <div class="mini-card">
-                <strong>SEMANAL</strong>
-                <div class="ingreso-text">↑ <span id="ing-semana">$0</span></div>
-                <div class="gasto-text">↓ <span id="gas-semana">$0</span></div>
-            </div>
-            <div class="mini-card">
-                <strong>MENSUAL</strong>
-                <div class="ingreso-text">↑ <span id="ing-mes">$0</span></div>
-                <div class="gasto-text">↓ <span id="gas-mes">$0</span></div>
+                <div class="auth-buttons" id="register-actions" style="display:none;">
+                    <button onclick="registrar()" class="btn-primary">Crear Cuenta</button>
+                    <button onclick="mostrarLogin()" class="btn-secondary">Volver</button>
+                </div>
             </div>
         </div>
 
-        <div class="stats-info"><p id="porcentaje">0% del ingreso gastado</p></div>
+        <div class="container" id="app" style="display:none;">
+            <div class="app-header">
+                <div class="concept-badge">Gestión de Ingresos y Gastos</div>
+                <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
+            </div>
 
-        <form id="formulario">
-            <div class="form-group">
-                <div class="input-wrapper">
-                    <label>Monto</label>
-                    <input type="text" id="monto" placeholder="Ej: 2.000.000" required>
+            <h1 id="bienvenida">Panel de Control</h1>
+
+            <div class="panel">
+                <div class="card"><small>Ingresos Totales</small>
+                    <p id="ingresos">$0</p>
                 </div>
-                <div class="input-wrapper">
-                    <label>Descripción</label>
-                    <input type="text" id="descripcion" placeholder="¿En qué?" required>
+                <div class="card"><small>Gastos Totales</small>
+                    <p id="gastos">$0</p>
+                </div>
+                <div class="card"><small>Balance Neto</small>
+                    <p id="balance">$0</p>
                 </div>
             </div>
 
-            <div class="form-group">
-                <div class="input-wrapper">
-                    <label>Tipo de Movimiento</label>
-                    <select id="tipo">
-                        <option value="gasto">Gasto</option>
-                        <option value="ingreso" selected>Ingreso</option>
-                    </select>
+            <div class="temporal-stats">
+                <div class="mini-card">
+                    <strong>DIARIO</strong>
+                    <div class="ingreso-text">↑ <span id="ing-hoy">$0</span></div>
+                    <div class="gasto-text">↓ <span id="gas-hoy">$0</span></div>
                 </div>
-                <div class="input-wrapper">
-                    <label id="label-categoria">Opciones de Ingreso</label>
-                    <select id="categoria"></select>
+                <div class="mini-card">
+                    <strong>SEMANAL</strong>
+                    <div class="ingreso-text">↑ <span id="ing-semana">$0</span></div>
+                    <div class="gasto-text">↓ <span id="gas-semana">$0</span></div>
+                </div>
+                <div class="mini-card">
+                    <strong>MENSUAL</strong>
+                    <div class="ingreso-text">↑ <span id="ing-mes">$0</span></div>
+                    <div class="gasto-text">↓ <span id="gas-mes">$0</span></div>
                 </div>
             </div>
 
-            <button type="submit" class="btn-add">Agregar Movimiento</button>
-        </form>
+            <div class="stats-info">
+                <p id="porcentaje">0% del ingreso gastado</p>
+            </div>
 
-        <div class="chart-container"><canvas id="grafica"></canvas></div>
-        <ul id="historial"></ul>
-        <div id="toast"></div>
-    </div>
+            <form id="formulario">
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <label>Monto</label>
+                        <input type="text" id="monto" placeholder="Ej: 2.000.000" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Descripción</label>
+                        <input type="text" id="descripcion" placeholder="¿En qué?" required>
+                    </div>
+                </div>
 
-    <script src="script.js"></script>
-</body>
-</html>
+                <div class="form-group">
+                    <div class="input-wrapper">
+                        <label>Tipo de Movimiento</label>
+                        <select id="tipo">
+                            <option value="gasto">Gasto</option>
+                            <option value="ingreso" selected>Ingreso</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <label id="label-categoria">Opciones de Ingreso</label>
+                        <select id="categoria"></select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-add">Agregar Movimiento</button>
+            </form>
+
+            <div class="chart-container"><canvas id="grafica"></canvas></div>
+            <ul id="historial"></ul>
+            <div id="toast"></div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+
+    </html>
