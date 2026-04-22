@@ -40,7 +40,7 @@ function registrar() {
     const user = document.getElementById("usuario").value;
     const pass = document.getElementById("clave").value;
     const confirm = document.getElementById("clave-confirm").value;
-    if (!user || !pass || pass !== confirm) return alert("Datos inválidos");
+    if (!user || !pass || pass !== confirm) return alert("Datos inválidos o contraseñas no coinciden");
     if (usuarios.find(u => u.user === user)) return alert("El usuario ya existe");
     usuarios.push({ user, pass });
     localStorage.setItem("usuarios", JSON.stringify(usuarios));
@@ -60,7 +60,7 @@ function login() {
         datosUsuario = JSON.parse(localStorage.getItem(`datos_${user}`)) || [];
         actualizarInterfaz();
         actualizarCategorias();
-    } else alert("Error de acceso");
+    } else alert("Usuario o clave incorrectos");
 }
 
 function cerrarSesion() {
@@ -90,7 +90,7 @@ formulario.addEventListener("submit", e => {
 
     if (tipo === "gasto") {
         const tIng = datosUsuario.filter(d => d.tipo === "ingreso").reduce((acc, curr) => acc + curr.monto, 0);
-        if (tIng <= 0) return alert("No tienes ingresos registrados.");
+        if (tIng <= 0) return alert("Debes registrar ingresos primero.");
     }
 
     datosUsuario.push({
@@ -106,7 +106,7 @@ formulario.addEventListener("submit", e => {
     formulario.reset();
     actualizarCategorias();
     actualizarInterfaz();
-    showToast("¡Registrado!");
+    showToast("¡Movimiento guardado!");
 });
 
 function eliminar(index) {
@@ -139,7 +139,7 @@ function actualizarInterfaz() {
         }
 
         const li = document.createElement("li");
-        li.innerHTML = `<div><strong>${d.descripcion}</strong><br><small>${d.categoria}</small></div>
+        li.innerHTML = `<div><strong>${d.descripcion}</strong><br><small>${d.categoria} - ${d.fecha}</small></div>
             <div style="text-align: right"><span class="${d.tipo}">${d.tipo === 'ingreso' ? '+' : '-'}${money(d.monto)}</span>
             <button class="eliminar" onclick="eliminar(${i})">×</button></div>`;
         historial.appendChild(li);
@@ -149,7 +149,6 @@ function actualizarInterfaz() {
     document.getElementById("gastos").textContent = money(tGas);
     document.getElementById("balance").textContent = money(tIng - tGas);
     
-    // Update labels temporales
     document.getElementById("ing-hoy").textContent = money(ingHoy);
     document.getElementById("gas-hoy").textContent = money(gasHoy);
     document.getElementById("ing-semana").textContent = money(ingSemana);
