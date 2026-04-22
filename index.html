@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanzas Personales - Control Total</title>
+    <title>Control de Finanzas Personales</title>
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -12,7 +12,7 @@
     <div id="login-container">
         <div id="login-card">
             <h2 id="auth-title">Entrar</h2>
-            <p class="concept-text" id="auth-desc">Lleva un manejo profesional de tus finanzas personales registrando cada ingreso y gasto.</p>
+            <p class="concept-text" id="auth-desc">Toma el control de tu dinero: registra movimientos, analiza tus hábitos y alcanza tu libertad financiera.</p>
             
             <input type="text" id="usuario" placeholder="Usuario">
             <input type="password" id="clave" placeholder="Contraseña">
@@ -32,25 +32,16 @@
 
     <div class="container" id="app" style="display:none;">
         <div class="app-header">
-            <div class="concept-badge">Registro de Gasto e Ingreso</div>
+            <div class="concept-badge">Gestión de Ingresos y Gastos</div>
             <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
         </div>
 
         <h1 id="bienvenida">Panel de Control</h1>
 
         <div class="panel">
-            <div class="card">
-                <small>Ingresos Totales</small>
-                <p id="ingresos">$0</p>
-            </div>
-            <div class="card">
-                <small>Gastos Totales</small>
-                <p id="gastos">$0</p>
-            </div>
-            <div class="card">
-                <small>Balance Neto</small>
-                <p id="balance">$0</p>
-            </div>
+            <div class="card"><small>Ingresos Totales</small><p id="ingresos">$0</p></div>
+            <div class="card"><small>Gastos Totales</small><p id="gastos">$0</p></div>
+            <div class="card"><small>Balance Neto</small><p id="balance">$0</p></div>
         </div>
 
         <div class="temporal-stats">
@@ -71,29 +62,38 @@
             </div>
         </div>
 
-        <div class="stats-info">
-            <p id="porcentaje">0% del ingreso gastado</p>
-        </div>
+        <div class="stats-info"><p id="porcentaje">0% del ingreso gastado</p></div>
 
         <form id="formulario">
             <div class="form-group">
-                <input type="number" id="monto" placeholder="Monto" required>
-                <input type="text" id="descripcion" placeholder="Descripción" required>
+                <div class="input-wrapper">
+                    <label>Monto</label>
+                    <input type="text" id="monto" placeholder="Ej: 2.000.000" required>
+                </div>
+                <div class="input-wrapper">
+                    <label>Descripción</label>
+                    <input type="text" id="descripcion" placeholder="¿En qué?" required>
+                </div>
             </div>
+
             <div class="form-group">
-                <select id="tipo">
-                    <option value="gasto">Gasto</option>
-                    <option value="ingreso" selected>Ingreso</option>
-                </select>
-                <select id="categoria"></select>
+                <div class="input-wrapper">
+                    <label>Tipo de Movimiento</label>
+                    <select id="tipo">
+                        <option value="gasto">Gasto</option>
+                        <option value="ingreso" selected>Ingreso</option>
+                    </select>
+                </div>
+                <div class="input-wrapper">
+                    <label id="label-categoria">Opciones de Ingreso</label>
+                    <select id="categoria"></select>
+                </div>
             </div>
+
             <button type="submit" class="btn-add">Agregar Movimiento</button>
         </form>
 
-        <div class="chart-container">
-            <canvas id="grafica"></canvas>
-        </div>
-
+        <div class="chart-container"><canvas id="grafica"></canvas></div>
         <ul id="historial"></ul>
         <div id="toast"></div>
     </div>
