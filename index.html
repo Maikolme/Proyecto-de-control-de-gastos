@@ -1,9 +1,9 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control de Finanzas Personales</title>
+    <title>Finanzas Personales - Control Total</title>
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -12,7 +12,7 @@
     <div id="login-container">
         <div id="login-card">
             <h2 id="auth-title">Entrar</h2>
-            <p class="concept-text" id="auth-desc">Toma el control total de tu dinero: registra movimientos, analiza tus hábitos y alcanza tu libertad financiera.</p>
+            <p class="concept-text" id="auth-desc">Lleva un manejo profesional de tus finanzas personales registrando cada ingreso y gasto.</p>
             
             <input type="text" id="usuario" placeholder="Usuario">
             <input type="password" id="clave" placeholder="Contraseña">
@@ -32,7 +32,7 @@
 
     <div class="container" id="app" style="display:none;">
         <div class="app-header">
-            <div class="concept-badge">Gestión de Ingresos y Gastos</div>
+            <div class="concept-badge">Registro de Gasto e Ingreso</div>
             <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
         </div>
 
@@ -40,23 +40,35 @@
 
         <div class="panel">
             <div class="card">
-                <small>Ingresos</small>
+                <small>Ingresos Totales</small>
                 <p id="ingresos">$0</p>
             </div>
             <div class="card">
-                <small>Gastos</small>
+                <small>Gastos Totales</small>
                 <p id="gastos">$0</p>
             </div>
             <div class="card">
-                <small>Balance</small>
+                <small>Balance Neto</small>
                 <p id="balance">$0</p>
             </div>
         </div>
 
         <div class="temporal-stats">
-            <div class="mini-card">Hoy: <span id="gasto-hoy">$0</span></div>
-            <div class="mini-card">Semana: <span id="gasto-semana">$0</span></div>
-            <div class="mini-card">Mes: <span id="gasto-mes">$0</span></div>
+            <div class="mini-card">
+                <strong>DIARIO</strong>
+                <div class="ingreso-text">↑ <span id="ing-hoy">$0</span></div>
+                <div class="gasto-text">↓ <span id="gas-hoy">$0</span></div>
+            </div>
+            <div class="mini-card">
+                <strong>SEMANAL</strong>
+                <div class="ingreso-text">↑ <span id="ing-semana">$0</span></div>
+                <div class="gasto-text">↓ <span id="gas-semana">$0</span></div>
+            </div>
+            <div class="mini-card">
+                <strong>MENSUAL</strong>
+                <div class="ingreso-text">↑ <span id="ing-mes">$0</span></div>
+                <div class="gasto-text">↓ <span id="gas-mes">$0</span></div>
+            </div>
         </div>
 
         <div class="stats-info">
@@ -68,7 +80,6 @@
                 <input type="number" id="monto" placeholder="Monto" required>
                 <input type="text" id="descripcion" placeholder="Descripción" required>
             </div>
-
             <div class="form-group">
                 <select id="tipo">
                     <option value="gasto">Gasto</option>
@@ -76,7 +87,6 @@
                 </select>
                 <select id="categoria"></select>
             </div>
-
             <button type="submit" class="btn-add">Agregar Movimiento</button>
         </form>
 
@@ -85,7 +95,6 @@
         </div>
 
         <ul id="historial"></ul>
-
         <div id="toast"></div>
     </div>
 

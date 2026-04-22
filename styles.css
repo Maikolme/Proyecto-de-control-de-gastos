@@ -1,175 +1,55 @@
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     background: linear-gradient(135deg, #0a0a0a, #1a1100);
     color: #ff9d00;
     margin: 0;
     min-height: 100vh;
 }
 
-/* --- ESTILOS DE ACCESO --- */
-#login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
+#login-container { display: flex; justify-content: center; align-items: center; height: 100vh; }
 #login-card {
-    background: rgba(20, 20, 20, 0.8);
-    padding: 40px;
-    border-radius: 20px;
-    backdrop-filter: blur(15px);
-    border: 1px solid #ff9d0044;
-    text-align: center;
-    width: 350px;
-    box-shadow: 0 0 25px rgba(255, 157, 0, 0.15);
+    background: rgba(20, 20, 20, 0.85);
+    padding: 40px; border-radius: 20px; border: 1px solid #ff9d0044;
+    text-align: center; width: 350px; backdrop-filter: blur(10px);
 }
 
-.concept-text {
-    font-size: 0.9rem;
-    color: #cca37a;
-    line-height: 1.4;
-    margin-bottom: 20px;
-}
+.concept-text { font-size: 0.85rem; color: #cca37a; margin-bottom: 20px; }
+input, select { background: #111; color: #fff; border: 1px solid #333; padding: 10px; border-radius: 8px; margin: 5px 0; }
 
-#login-card input {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border-radius: 8px;
-    border: 1px solid #333;
-    background: #111;
-    color: #ff9d00;
-    box-sizing: border-box;
-}
+.auth-buttons { display: flex; gap: 10px; margin-top: 15px; }
+.btn-primary { background: #ff9d00; color: #000; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; flex: 1; }
+.btn-secondary { background: #333; color: #ff9d00; border: 1px solid #ff9d00; padding: 12px; border-radius: 8px; cursor: pointer; flex: 1; }
 
-.auth-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
+.container { max-width: 500px; margin: auto; padding: 20px; }
+.app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.concept-badge { background: #ff9d0022; color: #ff9d00; padding: 5px 12px; border-radius: 20px; font-size: 0.7rem; border: 1px solid #ff9d0044; }
 
-.btn-primary { 
-    background: #ff9d00; color: #000; flex: 1; border: none; 
-    padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold;
-}
+.panel { display: flex; gap: 10px; margin-bottom: 15px; }
+.card { flex: 1; background: #111; padding: 10px; border-radius: 12px; border: 1px solid #ff9d0022; text-align: center; }
+.card p { font-size: 1.1rem; margin: 5px 0; font-weight: bold; }
 
-.btn-secondary { 
-    background: #333; color: #ff9d00; flex: 1; border: 1px solid #ff9d00; 
-    padding: 12px; border-radius: 8px; cursor: pointer;
-}
-
-/* --- PANEL DE LA APP --- */
-.container {
-    max-width: 500px;
-    margin: auto;
-    padding: 20px;
-}
-
-.app-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.concept-badge {
-    background: #ff9d0022;
-    color: #ff9d00;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    border: 1px solid #ff9d0044;
-    text-transform: uppercase;
-}
-
-.panel {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.card {
-    flex: 1;
-    background: #111;
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #ff9d0022;
-    text-align: center;
-}
-
-.card p { font-size: 1.1rem; margin: 5px 0; font-weight: bold; color: #fff; }
-
-/* Tarjetas Temporales */
-.temporal-stats {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
+/* Estilos de Resumen Detallado */
+.temporal-stats { display: flex; gap: 10px; margin-bottom: 20px; }
 .mini-card {
-    background: rgba(255, 157, 0, 0.05);
-    border: 1px solid #ff9d0044;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    flex: 1;
-    text-align: center;
-    color: #fff;
+    flex: 1; background: rgba(255, 255, 255, 0.03);
+    padding: 12px; border-radius: 10px; border: 1px solid #ff9d0033;
+    text-align: center; font-size: 0.7rem;
 }
+.mini-card strong { color: #ff9d00; display: block; margin-bottom: 5px; }
+.ingreso-text { color: #10b981; font-weight: bold; }
+.gasto-text { color: #ef4444; font-weight: bold; }
 
-.mini-card span {
-    display: block;
-    color: #ff9d00;
-    font-weight: bold;
-    margin-top: 4px;
-}
+.btn-add { width: 100%; padding: 12px; background: #ff9d00; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-logout { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
 
-/* Formulario */
-.form-group { display: flex; gap: 10px; margin-bottom: 10px; }
-input, select {
-    background: #111; color: #fff; border: 1px solid #444;
-    padding: 10px; border-radius: 8px; flex: 1;
-}
-
-.btn-add {
-    width: 100%; padding: 12px; background: #ff9d00; color: #000;
-    border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
-}
-
-.btn-logout {
-    background: #ef4444; color: white; border: none;
-    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
-}
-
-/* Listado */
-ul { list-style: none; padding: 0; margin-top: 20px; }
+ul { padding: 0; }
 li {
-    background: rgba(255, 157, 0, 0.05);
-    margin-bottom: 8px;
-    padding: 12px;
-    border-radius: 10px;
-    border-left: 3px solid #ff9d00;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    background: #111; padding: 15px; border-radius: 10px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; border-left: 4px solid #ff9d00;
 }
+.ingreso { color: #10b981; }
+.gasto { color: #ef4444; }
+.eliminar { background: none; border: 1px solid #ef4444; color: #ef4444; border-radius: 5px; cursor: pointer; margin-left: 10px; }
 
-.ingreso { color: #22c55e; font-weight: bold; }
-.gasto { color: #f87171; font-weight: bold; }
-
-.eliminar {
-    background: none; border: 1px solid #ef4444; color: #ef4444;
-    border-radius: 5px; cursor: pointer; padding: 2px 8px;
-}
-
-.chart-container { height: 200px; margin-top: 20px; }
-
-#toast {
-    position: fixed; bottom: 20px; right: 20px;
-    background: #ff9d00; color: #000; padding: 10px 20px;
-    border-radius: 8px; opacity: 0; transition: 0.3s;
-}
+#toast { position: fixed; bottom: 20px; right: 20px; background: #ff9d00; color: #000; padding: 10px; border-radius: 8px; opacity: 0; transition: 0.3s; }
 #toast.show { opacity: 1; }
